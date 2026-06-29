@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Cost Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Microsoft Teams JS SDK (teams-js) per CDN -->
+  <script src="https://res.cdn.office.net/teams-js/2.31.1/js/MicrosoftTeams.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <h1>Meeting Cost Timer</h1>
+
+    <!-- Eingabefelder -->
+    <section class="inputs">
+      <label>
+        Stundensatz pro Person (€)
+        <input id="rate" type="number" min="0" step="1" value="75" inputmode="decimal" />
+      </label>
+      <label>
+        Anzahl Teilnehmer
+        <input id="people" type="number" min="1" step="1" value="5" inputmode="numeric" />
+      </label>
+    </section>
+
+    <!-- Live-Kostenanzeige -->
+    <section class="display">
+      <div class="cost" id="cost">0,00 €</div>
+      <div class="timer" id="elapsed">00:00:00</div>
+    </section>
+
+    <!-- Steuerung -->
+    <section class="controls">
+      <button id="startStop" class="btn primary">Start</button>
+      <button id="reset" class="btn">Reset</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
