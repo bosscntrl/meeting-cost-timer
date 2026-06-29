@@ -18,8 +18,56 @@ body {
 h1 {
   font-size: 1.25rem;
   font-weight: 600;
-  margin: 0 0 20px;
+  margin: 0;
 }
+
+/* Kopfzeile mit Kontext-Badge */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.mode {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.mode--personal {
+  background: #e8e8ec;
+  color: #444;
+}
+
+.mode--meeting {
+  background: #e1f0e6;
+  color: #0f6b3f;
+}
+
+/* Hinweise / Fußzeile */
+.hint {
+  font-size: 0.8rem;
+  color: #616161;
+  margin: 0 0 18px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.hint a { color: #6264a7; }
+
+.foot {
+  margin-top: 20px;
+  font-size: 0.72rem;
+  color: #8a8a8a;
+  text-align: center;
+}
+
+.foot a { color: #6264a7; text-decoration: none; }
 
 /* Eingaben */
 .inputs {
@@ -98,3 +146,21 @@ h1 {
 }
 
 .btn:active { transform: scale(0.98); }
+
+/* Teams Dark / High-Contrast Theme (kosmetisch, via data-theme aus app.js) */
+body[data-theme="dark"] {
+  background: #1f1f1f;
+  color: #f3f2f1;
+}
+body[data-theme="dark"] .display { background: #2d2c2c; box-shadow: none; }
+body[data-theme="dark"] .inputs input,
+body[data-theme="dark"] .btn { background: #2d2c2c; color: #f3f2f1; border-color: #4a4a4a; }
+body[data-theme="dark"] .btn.primary { background: #6264a7; border-color: #6264a7; }
+body[data-theme="dark"] .mode--personal { background: #3a3a3a; color: #ddd; }
+
+body[data-theme="contrast"] {
+  background: #000;
+  color: #fff;
+}
+body[data-theme="contrast"] .display { background: #000; box-shadow: 0 0 0 1px #fff; }
+body[data-theme="contrast"] .cost { color: #ffff01; }

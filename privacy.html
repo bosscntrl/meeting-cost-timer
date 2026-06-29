@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutz – Meeting Cost Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc { max-width: 680px; margin: 0 auto; padding: 32px 20px; text-align: left; line-height: 1.55; }
+    .doc h1 { text-align: left; margin-bottom: 8px; }
+    .doc h2 { font-size: 1.05rem; margin: 26px 0 8px; }
+    .doc p, .doc li { font-size: 0.95rem; color: #333; }
+    .doc .tag { font-size: 0.8rem; color: #777; }
+    .doc ul { padding-left: 20px; }
+    .doc a { color: #6264a7; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <h1>Datenschutzerklärung</h1>
+    <p class="tag">Meeting Cost Timer · Stand: Juni 2026</p>
+
+    <p>
+      Der Meeting Cost Timer ist eine kleine Anzeige-App. Sie rechnet aus, wie
+      teuer ein Meeting gerade läuft – Stundensatz mal Teilnehmer mal Zeit. Sie
+      ist bewusst nach dem Grundsatz <strong>Datensparsamkeit (Privacy by
+      Design)</strong> gebaut.
+    </p>
+
+    <h2>Was die App tut</h2>
+    <ul>
+      <li>Sie zeigt eine laufende Kostenschätzung an, während du den Timer laufen lässt.</li>
+      <li>Alle Berechnungen passieren <strong>direkt in deinem Browser bzw. im Teams-Client</strong>.</li>
+      <li>Deinen zuletzt eingegebenen Stundensatz speichert sie nur lokal (im <code>localStorage</code> deines Geräts), damit er beim nächsten Öffnen schon da ist.</li>
+    </ul>
+
+    <h2>Was die App NICHT tut</h2>
+    <ul>
+      <li>Sie erhebt, speichert oder überträgt <strong>keine personenbezogenen Daten</strong>.</li>
+      <li>Sie liest <strong>keine Namen, E-Mail-Adressen oder Identitäten</strong> der Teilnehmer.</li>
+      <li>Sie liest <strong>keine Teilnehmerliste</strong>. Die Teilnehmerzahl gibst du selbst ein.</li>
+      <li>Sie liest <strong>keine Meeting-Inhalte, keinen Chat und keine Aufzeichnungen</strong>.</li>
+      <li>Sie hat <strong>kein Backend, keine Datenbank und keine Telemetrie/Analytics</strong>.</li>
+      <li>Sie bindet <strong>keine Dritt-Tracker und keine Werbung</strong> ein.</li>
+    </ul>
+
+    <h2>Warum die Teilnehmerzahl manuell ist</h2>
+    <p>
+      Microsoft Teams stellt eine echte „Live-Teilnehmerzahl“ nur über eine
+      Bot-Schnittstelle bereit, die weitreichende Leserechte auf die
+      Teilnehmer-Identitäten (Roster) verlangt und einen Server-Dienst
+      voraussetzt. Das widerspricht dem Datensparsamkeits-Prinzip dieser App.
+      Deshalb fragt die App solche Berechtigungen <strong>bewusst nicht</strong>
+      an. Du gibst die Teilnehmerzahl einfach selbst ein – das genügt für die
+      Kostenschätzung und hält die App komplett datenfrei.
+    </p>
+
+    <h2>Netzwerkverbindungen</h2>
+    <p>
+      Die einzige externe Verbindung ist das Laden des offiziellen Microsoft
+      Teams JavaScript SDK von Microsofts eigener CDN
+      (<code>res.cdn.office.net</code>, feste Version 2.31.1). Das ist
+      derselbe Anbieter, der auch Teams selbst ausliefert; es ist kein
+      Dritt-Tracker. Darüber hinaus sendet die App nichts.
+    </p>
+
+    <h2>Berechtigungen</h2>
+    <p>
+      Das App-Manifest fordert <strong>keine</strong> Lese-Berechtigungen auf
+      Meeting- oder Teilnehmerdaten an (kein <code>identity</code>, kein
+      Roster-/Teilnehmer-Lesen, keine RSC-Berechtigungen). Die App nutzt nur die
+      Information, <em>in welcher Oberfläche</em> sie gerade läuft (z.&nbsp;B.
+      Seitenpanel oder persönlicher Tab), um die passende Ansicht zu zeigen.
+    </p>
+
+    <h2>Verantwortlich</h2>
+    <p>Andreas Mendl. Fragen zum Datenschutz: über den App-Anbieter.</p>
+
+    <p><a href="index.html">&larr; Zurück zur App</a></p>
+  </main>
+</body>
+</html>

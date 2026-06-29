@@ -5,17 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meeting Cost Timer</title>
   <link rel="stylesheet" href="styles.css" />
-  <!-- Microsoft Teams JS SDK (teams-js) per CDN -->
-  <script src="https://res.cdn.office.net/teams-js/2.31.1/js/MicrosoftTeams.min.js"></script>
+  <!--
+    Microsoft Teams JS SDK (teams-js v2), auf eine feste Version gepinnt.
+    Geladen von Microsofts EIGENER, erstanbieterlicher CDN (res.cdn.office.net) -
+    demselben Anbieter, der auch Teams selbst ausliefert. Kein Dritt-Tracker.
+    Dies ist der EINZIGE externe Netzwerkaufruf der App.
+    Hinweis: vor dem Deploy kann hier zusaetzlich ein Subresource-Integrity-Hash
+    (integrity="sha384-...") ergaenzt werden - siehe vendor/README.md.
+  -->
+  <script
+    src="https://res.cdn.office.net/teams-js/2.31.1/js/MicrosoftTeams.min.js"
+    crossorigin="anonymous"></script>
 </head>
 <body>
   <main class="app">
-    <h1>Meeting Cost Timer</h1>
+    <header class="topbar">
+      <h1>Meeting Cost Timer</h1>
+      <span id="mode" class="mode mode--personal" title="Aktueller Kontext">Persönlicher Tab</span>
+    </header>
 
     <!-- Eingabefelder -->
     <section class="inputs">
       <label>
-        Stundensatz pro Person (€)
+        Stundensatz pro Person (€/h)
         <input id="rate" type="number" min="0" step="1" value="75" inputmode="decimal" />
       </label>
       <label>
@@ -23,6 +35,11 @@
         <input id="people" type="number" min="1" step="1" value="5" inputmode="numeric" />
       </label>
     </section>
+
+    <p id="peopleHint" class="hint">
+      Die Teilnehmerzahl wird aus Datenschutzgründen manuell eingegeben.
+      <a href="privacy.html" target="_blank" rel="noopener">Warum?</a>
+    </p>
 
     <!-- Live-Kostenanzeige -->
     <section class="display">
@@ -35,6 +52,11 @@
       <button id="startStop" class="btn primary">Start</button>
       <button id="reset" class="btn">Reset</button>
     </section>
+
+    <footer class="foot">
+      <a href="privacy.html" target="_blank" rel="noopener">Datenschutz</a>
+      · Läuft komplett lokal im Browser · Keine Datenerhebung
+    </footer>
   </main>
 
   <script src="app.js"></script>
